@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPGHS Grade 7 Science LMS</title>
+  <style>
+    :root { --primary: #1E3A5F; --accent: #2C5E8A; --bg: #F4F7FA; --card: #FFFFFF; --text: #1F2937; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--primary); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    h2, h3 { margin-top: 0; color: var(--primary); }
+    input, select, button { width: 100%; padding: 10px 12px; margin: 6px 0; border-radius: 6px; border: 1px solid #D1D5DB; font-size: 14px; }
+    button { background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: var(--accent); }
+    button.secondary { background: #64748B; }
+    .hidden { display: none; }
+    .status { font-size: 13px; padding: 8px 10px; border-radius: 5px; margin-top: 8px; }
+    .ok { background: #DCFCE7; color: #166534; }
+    .err { background: #FEE2E2; color: #991B1B; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tabs button { width: auto; flex: 1; margin: 0; }
+    .drop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .drop-zone { min-height: 110px; border: 2px dashed #94A3B8; border-radius: 8px; padding: 10px; background: #F8FAFC; text-align: center; }
+    .draggable { background: #E0F2FE; border: 1px solid #0284C7; padding: 6px 10px; margin: 6px; border-radius: 5px; display: inline-block; cursor: grab; font-size: 13px; }
+    .match-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; align-items: center; margin: 8px 0; }
+    .anagram-box { background: #F8FAFC; border: 1px solid #CBD5E1; padding: 12px; border-radius: 8px; margin: 10px 0; }
+    .scrambled { letter-spacing: 3px; font-weight: 700; color: var(--accent); font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { border: 1px solid #E5E7EB; padding: 8px; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>CPGHS Science 7 LMS</strong> | Three-Term BOW Platform</div>
+    <button id="logoutBtn" class="secondary hidden" style="width:auto; padding:6px 14px;" onclick="logout()">Sign Out</button>
+  </header>
+
+  <div class="container">
+    <!-- AUTH SECTION -->
+    <div id="authCard" class="card">
+      <div class="tabs">
+        <button onclick="showAuthTab('login')">Sign In</button>
+        <button class="secondary" onclick="showAuthTab('register')">Create Account</button>
+      </div>
+
+      <div id="loginForm">
+        <h2>Student / Admin Sign In</h2>
+        <input type="text" id="loginUser" placeholder="Username" />
+        <input type="password" id="loginPass" placeholder="Password" />
+        <button onclick="login()">Sign In</button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <h2>Register New Account</h2>
+        <input type="text" id="regId" placeholder="Student ID (e.g., G7-2026-002)" />
+        <input type="text" id="regName" placeholder="Full Name" />
+        <input type="text" id="regSection" placeholder="Section (e.g., 7 - Einstein)" />
+        <input type="text" id="regUser" placeholder="Choose a Username" />
+        <input type="password" id="regPass" placeholder="Choose a Password" />
+        <input type="password" id="regAdminKey" placeholder="Admin Key (Leave blank for Students)" />
+        <button onclick="register()">Register Account</button>
+      </div>
+      <div id="authMsg" class="status hidden"></div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="appCard" class="card hidden">
+      <h2 id="welcomeText">Welcome!</h2>
+      <div class="tabs">
+        <button id="tabDnd" onclick="showActivityTab('dnd')">1. Drag & Drop</button>
+        <button id="tabMatch" class="secondary" onclick="showActivityTab('match')">2. Matching Type</button>
+        <button id="tabAnagram" class="secondary" onclick="showActivityTab('anagram')">3. Anagram</button>
+      </div>
+
+      <!-- ACTIVITY 1: DRAG & DROP (First Term Wks 1-3) -->
+      <div id="actDnd">
+        <h3>Drag & Drop: Particle Model of Matter (Term 1, Wks 1–3)</h3>
+        <p style="font-size:13px; color:#475569;">Drag each description into the correct state of matter:</p>
+        <div id="itemBank">
+          <div class="draggable" draggable="true" data-answer="solid" id="item1">Packed tightly & vibrates in place</div>
+          <div class="draggable" draggable="true" data-answer="liquid" id="item2">Close together, slides past each other</div>
+          <div class="draggable" draggable="true" data-answer="gas" id="item3">Far apart & moves very fast</div>
+        </div>
+        <div class="drop-grid">
+          <div class="drop-zone" data-state="solid"><strong>SOLID</strong></div>
+          <div class="drop-zone" data-state="liquid"><strong>LIQUID</strong></div>
+          <div class="drop-zone" data-state="gas"><strong>GAS</strong></div>
+        </div>
+        <button style="margin-top:16px;" onclick="submitDnd()">Check & Save Score</button>
+        <div id="dndMsg" class="status hidden"></div>
+      </div>
+
+      <!-- ACTIVITY 2: MATCHING TYPE (First Term Wks 6-8) -->
+      <div id="actMatch" class="hidden">
+        <h3>Matching Type: Solutions & Acids/Bases (Term 1, Wks 6–8)</h3>
+        <p style="font-size:13px; color:#475569;">Match each Science 7 term with the correct description:</p>
+        <div class="match-row">
+          <div><strong>1. Solute</strong></div>
+          <select id="m1">
+            <option value="">-- Select Answer --</option>
+            <option value="a">Substance dissolved in a solution</option>
+            <option value="b">Substance that dissolves the solute</option>
+            <option value="c">Turns blue litmus paper red</option>
+            <option value="d">Turns red litmus paper blue</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div><strong>2. Solvent</strong></div>
+          <select id="m2">
+            <option value="">-- Select Answer --</option>
+            <option value="a">Substance dissolved in a solution</option>
+            <option value="b">Substance that dissolves the solute</option>
+            <option value="c">Turns blue litmus paper red</option>
+            <option value="d">Turns red litmus paper blue</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div><strong>3. Acid</strong></div>
+          <select id="m3">
+            <option value="">-- Select Answer --</option>
+            <option value="a">Substance dissolved in a solution</option>
+            <option value="b">Substance that dissolves the solute</option>
+            <option value="c">Turns blue litmus paper red</option>
+            <option value="d">Turns red litmus paper blue</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div><strong>4. Base</strong></div>
+          <select id="m4">
+            <option value="">-- Select Answer --</option>
+            <option value="a">Substance dissolved in a solution</option>
+            <option value="b">Substance that dissolves the solute</option>
+            <option value="c">Turns blue litmus paper red</option>
+            <option value="d">Turns red litmus paper blue</option>
+          </select>
+        </div>
+        <button style="margin-top:16px;" onclick="submitMatch()">Check & Save Score</button>
+        <div id="matchMsg" class="status hidden"></div>
+      </div>
+
+      <!-- ACTIVITY 3: ANAGRAM (Third Term Wks 3-8) -->
+      <div id="actAnagram" class="hidden">
+        <h3>Anagram Challenge: Earthquakes & Faults (Term 3, Wks 3–8)</h3>
+        <p style="font-size:13px; color:#475569;">Unscramble the letters to form the correct Science 7 vocabulary term:</p>
+
+        <div class="anagram-box">
+          <div><strong>Clue 1:</strong> Point on Earth's surface directly above where an earthquake starts</div>
+          <div class="scrambled">E R E C N P I E T</div>
+          <input type="text" id="ana1" placeholder="Type your answer..." />
+        </div>
+
+        <div class="anagram-box">
+          <div><strong>Clue 2:</strong> Measure of energy released by an earthquake</div>
+          <div class="scrambled">G D U E T I N A M</div>
+          <input type="text" id="ana2" placeholder="Type your answer..." />
+        </div>
+
+        <div class="anagram-box">
+          <div><strong>Clue 3:</strong> Large sea wave generated by an underwater earthquake</div>
+          <div class="scrambled">N A T I U M S</div>
+          <input type="text" id="ana3" placeholder="Type your answer..." />
+        </div>
+
+        <button style="margin-top:12px;" onclick="submitAnagram()">Check & Save Score</button>
+        <div id="anaMsg" class="status hidden"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminCard" class="card hidden">
+      <h3>Developer / Teacher Admin Panel</h3>
+      <button onclick="loadAllScores()">Load Student Scores from Google Sheets</button>
+      <div id="scoresTableWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    let sessionToken = localStorage.getItem('lms_token') || null;
+    let currentUser = JSON.parse(localStorage.getItem('lms_user') || 'null');
+
+    function showAuthTab(tab) {
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('authMsg').classList.add('hidden');
+    }
+
+    function showActivityTab(tab) {
+      document.getElementById('actDnd').classList.toggle('hidden', tab !== 'dnd');
+      document.getElementById('actMatch').classList.toggle('hidden', tab !== 'match');
+      document.getElementById('actAnagram').classList.toggle('hidden', tab !== 'anagram');
+      document.getElementById('tabDnd').className = tab === 'dnd' ? '' : 'secondary';
+      document.getElementById('tabMatch').className = tab === 'match' ? '' : 'secondary';
+      document.getElementById('tabAnagram').className = tab === 'anagram' ? '' : 'secondary';
+    }
+
+    function showMsg(id, text, isOk) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'status ' + (isOk ? 'ok' : 'err');
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function register() {
+      const res = await apiPost({
+        action: 'register',
+        studentId: document.getElementById('regId').value,
+        fullName: document.getElementById('regName').value,
+        section: document.getElementById('regSection').value,
+        username: document.getElementById('regUser').value,
+        password: document.getElementById('regPass').value,
+        adminKey: document.getElementById('regAdminKey').value
+      });
+      showMsg('authMsg', res.message, res.success);
+    }
+
+    async function login() {
+      const res = await apiPost({
+        action: 'login',
+        username: document.getElementById('loginUser').value,
+        password: document.getElementById('loginPass').value
+      });
+      if (res.success) {
+        sessionToken = res.token;
+        currentUser = res.user;
+        localStorage.setItem('lms_token', sessionToken);
+        localStorage.setItem('lms_user', JSON.stringify(currentUser));
+        renderApp();
+      } else {
+        showMsg('authMsg', res.message, false);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('lms_token');
+      localStorage.removeItem('lms_user');
+      sessionToken = null;
+      currentUser = null;
+      location.reload();
+    }
+
+    function renderApp() {
+      if (!sessionToken || !currentUser) return;
+      document.getElementById('authCard').classList.add('hidden');
+      document.getElementById('appCard').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('welcomeText').textContent = `Welcome, ${currentUser.fullName} (${currentUser.section})`;
+      if (currentUser.role === 'ADMIN') {
+        document.getElementById('adminCard').classList.remove('hidden');
+      }
+    }
+
+    // --- 1. DRAG & DROP ---
+    document.querySelectorAll('.draggable').forEach(el => {
+      el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', el.id));
+    });
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+      zone.addEventListener('dragover', e => e.preventDefault());
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        zone.appendChild(document.getElementById(id));
+      });
+    });
+
+    async function submitDnd() {
+      let score = 0;
+      const total = 3;
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        const expected = zone.getAttribute('data-state');
+        zone.querySelectorAll('.draggable').forEach(item => {
+          if (item.getAttribute('data-answer') === expected) score++;
+        });
+      });
+      const res = await apiPost({
+        action: 'submitScore', token: sessionToken,
+        term: 'First Term', topicCode: 'T1-W1-3', assessmentType: 'ACTIVITY',
+        score: score, maxScore: total
+      });
+      showMsg('dndMsg', `Drag & Drop Score: ${score}/${total}. ${res.message}`, res.success);
+    }
+
+    // --- 2. MATCHING TYPE ---
+    async function submitMatch() {
+      const answers = { m1: 'a', m2: 'b', m3: 'c', m4: 'd' };
+      let score = 0;
+      const total = 4;
+      Object.keys(answers).forEach(id => {
+        if (document.getElementById(id).value === answers[id]) score++;
+      });
+      const res = await apiPost({
+        action: 'submitScore', token: sessionToken,
+        term: 'First Term', topicCode: 'T1-W6-8', assessmentType: 'ACTIVITY',
+        score: score, maxScore: total
+      });
+      showMsg('matchMsg', `Matching Type Score: ${score}/${total}. ${res.message}`, res.success);
+    }
+
+    // --- 3. ANAGRAM ---
+    async function submitAnagram() {
+      const answers = [
+        { id: 'ana1', word: 'EPICENTER' },
+        { id: 'ana2', word: 'MAGNITUDE' },
+        { id: 'ana3', word: 'TSUNAMI' }
+      ];
+      let score = 0;
+      answers.forEach(item => {
+        const guess = document.getElementById(item.id).value.trim().toUpperCase();
+        if (guess === item.word) score++;
+      });
+      const res = await apiPost({
+        action: 'submitScore', token: sessionToken,
+        term: 'Third Term', topicCode: 'T3-W3-8', assessmentType: 'ACTIVITY',
+        score: score, maxScore: answers.length
+      });
+      showMsg('anaMsg', `Anagram Score: ${score}/${answers.length}. ${res.message}`, res.success);
+    }
+
+    async function loadAllScores() {
+      const res = await apiPost({ action: 'adminGetScores', token: sessionToken });
+      if (!res.success) return alert(res.message);
+      const rows = res.scores;
+      let html = '<table><tr>' + rows[0].map(h => `<th>${h}</th>`).join('') + '</tr>';
+      for (let i = 1; i < rows.length; i++) {
+        html += '<tr>' + rows[i].map(c => `<td>${c}</td>`).join('') + '</tr>';
+      }
+      html += '</table>';
+      document.getElementById('scoresTableWrap').innerHTML = html;
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
