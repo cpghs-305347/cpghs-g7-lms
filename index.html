@@ -5,30 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CPGHS Grade 7 Science LMS</title>
   <style>
-    :root { --primary: #1E3A5F; --accent: #2C5E8A; --bg: #F4F7FA; --card: #FFFFFF; --text: #1F2937; }
+    :root {
+      --primary: #1E3A5F;
+      --accent: #2C5E8A;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #64748B;
+      --border: #D1D5DB;
+    }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-    header { background: var(--primary); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
-    .card { background: var(--card); padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .container { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
     h2, h3 { margin-top: 0; color: var(--primary); }
-    input, select, button { width: 100%; padding: 10px 12px; margin: 6px 0; border-radius: 6px; border: 1px solid #D1D5DB; font-size: 14px; }
-    button { background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
     button:hover { background: var(--accent); }
-    button.secondary { background: #64748B; }
+    button.secondary { background: var(--muted); }
+    button.small { width: auto; padding: 7px 14px; margin: 0; }
     .hidden { display: none; }
-    .status { font-size: 13px; padding: 8px 10px; border-radius: 5px; margin-top: 8px; }
+    .status { font-size: 13px; padding: 9px 12px; border-radius: 6px; margin-top: 10px; }
     .ok { background: #DCFCE7; color: #166534; }
     .err { background: #FEE2E2; color: #991B1B; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tabs button { width: auto; flex: 1; margin: 0; }
+    .tabs button { width: auto; flex: 1; min-width: 140px; margin: 0; }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
     .drop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-    .drop-zone { min-height: 110px; border: 2px dashed #94A3B8; border-radius: 8px; padding: 10px; background: #F8FAFC; text-align: center; }
-    .draggable { background: #E0F2FE; border: 1px solid #0284C7; padding: 6px 10px; margin: 6px; border-radius: 5px; display: inline-block; cursor: grab; font-size: 13px; }
+    @media (max-width: 700px) { .drop-grid { grid-template-columns: 1fr; } }
+    .drop-zone {
+      min-height: 120px;
+      border: 2px dashed #94A3B8;
+      border-radius: 8px;
+      padding: 10px;
+      background: #F8FAFC;
+      text-align: center;
+    }
+    .draggable {
+      background: #E0F2FE;
+      border: 1px solid #0284C7;
+      padding: 6px 10px;
+      margin: 6px;
+      border-radius: 5px;
+      display: inline-block;
+      cursor: grab;
+      font-size: 13px;
+    }
     .match-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; align-items: center; margin: 8px 0; }
+    @media (max-width: 640px) { .match-row { grid-template-columns: 1fr; } }
     .anagram-box { background: #F8FAFC; border: 1px solid #CBD5E1; padding: 12px; border-radius: 8px; margin: 10px 0; }
-    .scrambled { letter-spacing: 3px; font-weight: 700; color: var(--accent); font-size: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .scrambled { letter-spacing: 3px; font-weight: 700; color: var(--accent); font-size: 16px; margin: 6px 0; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border: 1px solid #E5E7EB; padding: 8px; text-align: left; }
     th { background: var(--primary); color: #fff; }
   </style>
@@ -36,47 +105,53 @@
 <body>
   <header>
     <div><strong>CPGHS Science 7 LMS</strong> | Three-Term BOW Platform</div>
-    <button id="logoutBtn" class="secondary hidden" style="width:auto; padding:6px 14px;" onclick="logout()">Sign Out</button>
+    <button id="logoutBtn" class="secondary small hidden" onclick="logout()">Sign Out</button>
   </header>
 
   <div class="container">
-    <!-- AUTH SECTION -->
+    <!-- AUTHENTICATION CARD -->
     <div id="authCard" class="card">
       <div class="tabs">
-        <button onclick="showAuthTab('login')">Sign In</button>
-        <button class="secondary" onclick="showAuthTab('register')">Create Account</button>
+        <button id="tabLogin" onclick="showAuthTab('login')">Sign In</button>
+        <button id="tabRegister" class="secondary" onclick="showAuthTab('register')">Create Student Account</button>
       </div>
 
       <div id="loginForm">
         <h2>Student / Admin Sign In</h2>
-        <input type="text" id="loginUser" placeholder="Username" />
-        <input type="password" id="loginPass" placeholder="Password" />
+        <input type="text" id="loginUser" placeholder="Username (e.g., G7-LMS for Admin)" autocomplete="username" />
+        <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" />
         <button onclick="login()">Sign In</button>
       </div>
 
       <div id="registerForm" class="hidden">
-        <h2>Register New Account</h2>
+        <h2>Register Student Account</h2>
         <input type="text" id="regId" placeholder="Student ID (e.g., G7-2026-002)" />
         <input type="text" id="regName" placeholder="Full Name" />
         <input type="text" id="regSection" placeholder="Section (e.g., 7 - Einstein)" />
-        <input type="text" id="regUser" placeholder="Choose a Username" />
-        <input type="password" id="regPass" placeholder="Choose a Password" />
-        <input type="password" id="regAdminKey" placeholder="Admin Key (Leave blank for Students)" />
-        <button onclick="register()">Register Account</button>
+        <input type="text" id="regUser" placeholder="Choose a Username (4–24 chars)" />
+        <input type="password" id="regPass" placeholder="Choose a Password (6+ chars)" />
+        <button onclick="register()">Register Student Account</button>
       </div>
       <div id="authMsg" class="status hidden"></div>
     </div>
 
-    <!-- STUDENT DASHBOARD -->
+    <!-- STUDENT / LMS DASHBOARD -->
     <div id="appCard" class="card hidden">
       <h2 id="welcomeText">Welcome!</h2>
+
+      <div class="meta-bar">
+        <div><strong>Role:</strong> <span id="roleBadge">STUDENT</span></div>
+        <button class="secondary small" onclick="loadBowTopics()">View BOW Topics</button>
+      </div>
+      <div id="bowTopicsWrap" class="table-wrap hidden"></div>
+
       <div class="tabs">
         <button id="tabDnd" onclick="showActivityTab('dnd')">1. Drag & Drop</button>
         <button id="tabMatch" class="secondary" onclick="showActivityTab('match')">2. Matching Type</button>
         <button id="tabAnagram" class="secondary" onclick="showActivityTab('anagram')">3. Anagram</button>
       </div>
 
-      <!-- ACTIVITY 1: DRAG & DROP (First Term Wks 1-3) -->
+      <!-- ACTIVITY 1: DRAG & DROP -->
       <div id="actDnd">
         <h3>Drag & Drop: Particle Model of Matter (Term 1, Wks 1–3)</h3>
         <p style="font-size:13px; color:#475569;">Drag each description into the correct state of matter:</p>
@@ -94,7 +169,7 @@
         <div id="dndMsg" class="status hidden"></div>
       </div>
 
-      <!-- ACTIVITY 2: MATCHING TYPE (First Term Wks 6-8) -->
+      <!-- ACTIVITY 2: MATCHING TYPE -->
       <div id="actMatch" class="hidden">
         <h3>Matching Type: Solutions & Acids/Bases (Term 1, Wks 6–8)</h3>
         <p style="font-size:13px; color:#475569;">Match each Science 7 term with the correct description:</p>
@@ -142,7 +217,7 @@
         <div id="matchMsg" class="status hidden"></div>
       </div>
 
-      <!-- ACTIVITY 3: ANAGRAM (Third Term Wks 3-8) -->
+      <!-- ACTIVITY 3: ANAGRAM -->
       <div id="actAnagram" class="hidden">
         <h3>Anagram Challenge: Earthquakes & Faults (Term 3, Wks 3–8)</h3>
         <p style="font-size:13px; color:#475569;">Unscramble the letters to form the correct Science 7 vocabulary term:</p>
@@ -172,41 +247,46 @@
 
     <!-- ADMIN PANEL -->
     <div id="adminCard" class="card hidden">
-      <h3>Developer / Teacher Admin Panel</h3>
-      <button onclick="loadAllScores()">Load Student Scores from Google Sheets</button>
-      <div id="scoresTableWrap"></div>
+      <h3>Developer / Teacher Admin Panel (G7-LMS)</h3>
+      <div class="tabs">
+        <button onclick="loadAllScores()">Load Student Scores</button>
+        <button class="secondary" onclick="loadAllUsers()">Load Registered Users</button>
+      </div>
+      <div id="adminTableWrap" class="table-wrap"></div>
     </div>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/library/d/1Ft-0USU1XRE7yoVjFUxHf6Fp6mSquumPyTHGZ0mi8W368x_8JcpHtyRz/1";
-    let sessionToken = localStorage.getItem('lms_token') || null;
-    let currentUser = JSON.parse(localStorage.getItem('lms_user') || 'null');
+    const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    let sessionToken = localStorage.getItem("lms_token") || null;
+    let currentUser = JSON.parse(localStorage.getItem("lms_user") || "null");
 
     function showAuthTab(tab) {
-      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
-      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
-      document.getElementById('authMsg').classList.add('hidden');
+      document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+      document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
+      document.getElementById("tabLogin").className = tab === "login" ? "" : "secondary";
+      document.getElementById("tabRegister").className = tab === "register" ? "" : "secondary";
+      document.getElementById("authMsg").classList.add("hidden");
     }
 
     function showActivityTab(tab) {
-      document.getElementById('actDnd').classList.toggle('hidden', tab !== 'dnd');
-      document.getElementById('actMatch').classList.toggle('hidden', tab !== 'match');
-      document.getElementById('actAnagram').classList.toggle('hidden', tab !== 'anagram');
-      document.getElementById('tabDnd').className = tab === 'dnd' ? '' : 'secondary';
-      document.getElementById('tabMatch').className = tab === 'match' ? '' : 'secondary';
-      document.getElementById('tabAnagram').className = tab === 'anagram' ? '' : 'secondary';
+      document.getElementById("actDnd").classList.toggle("hidden", tab !== "dnd");
+      document.getElementById("actMatch").classList.toggle("hidden", tab !== "match");
+      document.getElementById("actAnagram").classList.toggle("hidden", tab !== "anagram");
+      document.getElementById("tabDnd").className = tab === "dnd" ? "" : "secondary";
+      document.getElementById("tabMatch").className = tab === "match" ? "" : "secondary";
+      document.getElementById("tabAnagram").className = tab === "anagram" ? "" : "secondary";
     }
 
     function showMsg(id, text, isOk) {
       const el = document.getElementById(id);
       el.textContent = text;
-      el.className = 'status ' + (isOk ? 'ok' : 'err');
+      el.className = "status " + (isOk ? "ok" : "err");
     }
 
     async function apiPost(payload) {
       const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
+        method: "POST",
         body: JSON.stringify(payload)
       });
       return res.json();
@@ -214,105 +294,165 @@
 
     async function register() {
       const res = await apiPost({
-        action: 'register',
-        studentId: document.getElementById('regId').value,
-        fullName: document.getElementById('regName').value,
-        section: document.getElementById('regSection').value,
-        username: document.getElementById('regUser').value,
-        password: document.getElementById('regPass').value,
-        adminKey: document.getElementById('regAdminKey').value
+        action: "register",
+        studentId: document.getElementById("regId").value,
+        fullName: document.getElementById("regName").value,
+        section: document.getElementById("regSection").value,
+        username: document.getElementById("regUser").value,
+        password: document.getElementById("regPass").value
       });
-      showMsg('authMsg', res.message, res.success);
+      showMsg("authMsg", res.message, res.success);
     }
 
     async function login() {
       const res = await apiPost({
-        action: 'login',
-        username: document.getElementById('loginUser').value,
-        password: document.getElementById('loginPass').value
+        action: "login",
+        username: document.getElementById("loginUser").value,
+        password: document.getElementById("loginPass").value
       });
       if (res.success) {
         sessionToken = res.token;
         currentUser = res.user;
-        localStorage.setItem('lms_token', sessionToken);
-        localStorage.setItem('lms_user', JSON.stringify(currentUser));
+        localStorage.setItem("lms_token", sessionToken);
+        localStorage.setItem("lms_user", JSON.stringify(currentUser));
         renderApp();
       } else {
-        showMsg('authMsg', res.message, false);
+        showMsg("authMsg", res.message, false);
       }
     }
 
-    function logout() {
-      localStorage.removeItem('lms_token');
-      localStorage.removeItem('lms_user');
-      sessionToken = null;
-      currentUser = null;
-      location.reload();
+    async function logout() {
+      try {
+        if (sessionToken) {
+          await apiPost({ action: "logout", token: sessionToken });
+        }
+      } finally {
+        localStorage.removeItem("lms_token");
+        localStorage.removeItem("lms_user");
+        sessionToken = null;
+        currentUser = null;
+        location.reload();
+      }
+    }
+
+    async function verifySessionOnLoad() {
+      if (!sessionToken || !currentUser) return;
+      const res = await apiPost({ action: "verifySession", token: sessionToken });
+      if (!res.success) {
+        localStorage.removeItem("lms_token");
+        localStorage.removeItem("lms_user");
+        sessionToken = null;
+        currentUser = null;
+        return;
+      }
+      renderApp();
     }
 
     function renderApp() {
       if (!sessionToken || !currentUser) return;
-      document.getElementById('authCard').classList.add('hidden');
-      document.getElementById('appCard').classList.remove('hidden');
-      document.getElementById('logoutBtn').classList.remove('hidden');
-      document.getElementById('welcomeText').textContent = `Welcome, ${currentUser.fullName} (${currentUser.section})`;
-      if (currentUser.role === 'ADMIN') {
-        document.getElementById('adminCard').classList.remove('hidden');
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("appCard").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("welcomeText").textContent =
+        `Welcome, ${currentUser.fullName} (${currentUser.section})`;
+      document.getElementById("roleBadge").textContent = currentUser.role;
+      if (currentUser.role === "ADMIN") {
+        document.getElementById("adminCard").classList.remove("hidden");
       }
     }
 
+    function buildTableFromMatrix(rows) {
+      if (!rows || !rows.length) return "<p>No records found.</p>";
+      const escape = v => String(v ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      }[m]));
+      let html = "<table><tr>" + rows[0].map(h => `<th>${escape(h)}</th>`).join("") + "</tr>";
+      for (let i = 1; i < rows.length; i++) {
+        html += "<tr>" + rows[i].map(c => `<td>${escape(c)}</td>`).join("") + "</tr>";
+      }
+      html += "</table>";
+      return html;
+    }
+
+    async function loadBowTopics() {
+      const res = await apiPost({ action: "getBowTopics", token: sessionToken });
+      const wrap = document.getElementById("bowTopicsWrap");
+      wrap.classList.remove("hidden");
+      if (!res.success) {
+        wrap.innerHTML = `<p class="status err">${res.message}</p>`;
+        return;
+      }
+      const topics = res.topics || [];
+      if (!topics.length) {
+        wrap.innerHTML = "<p>No BOW topics found.</p>";
+        return;
+      }
+      const headers = Object.keys(topics[0]);
+      const rows = [headers, ...topics.map(t => headers.map(h => t[h]))];
+      wrap.innerHTML = buildTableFromMatrix(rows);
+    }
+
     // --- 1. DRAG & DROP ---
-    document.querySelectorAll('.draggable').forEach(el => {
-      el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', el.id));
+    document.querySelectorAll(".draggable").forEach(el => {
+      el.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", el.id));
     });
-    document.querySelectorAll('.drop-zone').forEach(zone => {
-      zone.addEventListener('dragover', e => e.preventDefault());
-      zone.addEventListener('drop', e => {
+    document.querySelectorAll(".drop-zone").forEach(zone => {
+      zone.addEventListener("dragover", e => e.preventDefault());
+      zone.addEventListener("drop", e => {
         e.preventDefault();
-        const id = e.dataTransfer.getData('text/plain');
-        zone.appendChild(document.getElementById(id));
+        const id = e.dataTransfer.getData("text/plain");
+        const dragged = document.getElementById(id);
+        if (dragged) zone.appendChild(dragged);
       });
     });
 
     async function submitDnd() {
       let score = 0;
       const total = 3;
-      document.querySelectorAll('.drop-zone').forEach(zone => {
-        const expected = zone.getAttribute('data-state');
-        zone.querySelectorAll('.draggable').forEach(item => {
-          if (item.getAttribute('data-answer') === expected) score++;
+      document.querySelectorAll(".drop-zone").forEach(zone => {
+        const expected = zone.getAttribute("data-state");
+        zone.querySelectorAll(".draggable").forEach(item => {
+          if (item.getAttribute("data-answer") === expected) score++;
         });
       });
       const res = await apiPost({
-        action: 'submitScore', token: sessionToken,
-        term: 'First Term', topicCode: 'T1-W1-3', assessmentType: 'ACTIVITY',
-        score: score, maxScore: total
+        action: "submitScore",
+        token: sessionToken,
+        term: "First Term",
+        topicCode: "T1-W1-3",
+        assessmentType: "ACTIVITY",
+        score,
+        maxScore: total
       });
-      showMsg('dndMsg', `Drag & Drop Score: ${score}/${total}. ${res.message}`, res.success);
+      showMsg("dndMsg", `Drag & Drop Score: ${score}/${total}. ${res.message}`, res.success);
     }
 
     // --- 2. MATCHING TYPE ---
     async function submitMatch() {
-      const answers = { m1: 'a', m2: 'b', m3: 'c', m4: 'd' };
+      const answers = { m1: "a", m2: "b", m3: "c", m4: "d" };
       let score = 0;
       const total = 4;
       Object.keys(answers).forEach(id => {
         if (document.getElementById(id).value === answers[id]) score++;
       });
       const res = await apiPost({
-        action: 'submitScore', token: sessionToken,
-        term: 'First Term', topicCode: 'T1-W6-8', assessmentType: 'ACTIVITY',
-        score: score, maxScore: total
+        action: "submitScore",
+        token: sessionToken,
+        term: "First Term",
+        topicCode: "T1-W6-8",
+        assessmentType: "ACTIVITY",
+        score,
+        maxScore: total
       });
-      showMsg('matchMsg', `Matching Type Score: ${score}/${total}. ${res.message}`, res.success);
+      showMsg("matchMsg", `Matching Type Score: ${score}/${total}. ${res.message}`, res.success);
     }
 
     // --- 3. ANAGRAM ---
     async function submitAnagram() {
       const answers = [
-        { id: 'ana1', word: 'EPICENTER' },
-        { id: 'ana2', word: 'MAGNITUDE' },
-        { id: 'ana3', word: 'TSUNAMI' }
+        { id: "ana1", word: "EPICENTER" },
+        { id: "ana2", word: "MAGNITUDE" },
+        { id: "ana3", word: "TSUNAMI" }
       ];
       let score = 0;
       answers.forEach(item => {
@@ -320,26 +460,39 @@
         if (guess === item.word) score++;
       });
       const res = await apiPost({
-        action: 'submitScore', token: sessionToken,
-        term: 'Third Term', topicCode: 'T3-W3-8', assessmentType: 'ACTIVITY',
-        score: score, maxScore: answers.length
+        action: "submitScore",
+        token: sessionToken,
+        term: "Third Term",
+        topicCode: "T3-W3-8",
+        assessmentType: "ACTIVITY",
+        score,
+        maxScore: answers.length
       });
-      showMsg('anaMsg', `Anagram Score: ${score}/${answers.length}. ${res.message}`, res.success);
+      showMsg("anaMsg", `Anagram Score: ${score}/${answers.length}. ${res.message}`, res.success);
     }
 
+    // --- ADMIN ACTIONS ---
     async function loadAllScores() {
-      const res = await apiPost({ action: 'adminGetScores', token: sessionToken });
-      if (!res.success) return alert(res.message);
-      const rows = res.scores;
-      let html = '<table><tr>' + rows[0].map(h => `<th>${h}</th>`).join('') + '</tr>';
-      for (let i = 1; i < rows.length; i++) {
-        html += '<tr>' + rows[i].map(c => `<td>${c}</td>`).join('') + '</tr>';
+      const res = await apiPost({ action: "adminGetScores", token: sessionToken });
+      const wrap = document.getElementById("adminTableWrap");
+      if (!res.success) {
+        wrap.innerHTML = `<p class="status err">${res.message}</p>`;
+        return;
       }
-      html += '</table>';
-      document.getElementById('scoresTableWrap').innerHTML = html;
+      wrap.innerHTML = buildTableFromMatrix(res.scores);
     }
 
-    renderApp();
+    async function loadAllUsers() {
+      const res = await apiPost({ action: "adminGetUsers", token: sessionToken });
+      const wrap = document.getElementById("adminTableWrap");
+      if (!res.success) {
+        wrap.innerHTML = `<p class="status err">${res.message}</p>`;
+        return;
+      }
+      wrap.innerHTML = buildTableFromMatrix(res.users);
+    }
+
+    verifySessionOnLoad();
   </script>
 </body>
 </html>
